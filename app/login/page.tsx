@@ -15,7 +15,10 @@ export default function LoginPage() {
     setLoading(true);
     setError(null);
 
-    const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+    const { error: signInError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
     if (signInError) {
       setError(signInError.message);
       setLoading(false);
@@ -32,11 +35,20 @@ export default function LoginPage() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-sm">Email</label>
-          <input className="w-full border p-2" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input
+            className="w-full border p-2"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
         </div>
         <div>
           <label className="block text-sm">Password</label>
-          <input type="password" className="w-full border p-2" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <input
+            type="password"
+            className="w-full border p-2"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
         </div>
         {error && <div className="text-red-600">{error}</div>}
         <button className="bg-blue-600 text-white px-4 py-2" disabled={loading}>

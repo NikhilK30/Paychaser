@@ -6,12 +6,16 @@ const supabaseServiceRole = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
 export async function POST(req: Request) {
   if (!supabaseUrl || !supabaseServiceRole) {
-    return NextResponse.json({ error: "Supabase not configured" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Supabase not configured" },
+      { status: 500 },
+    );
   }
 
   const body = await req.json();
   const { userId, businessName, senderEmail } = body;
-  if (!userId) return NextResponse.json({ error: "userId required" }, { status: 400 });
+  if (!userId)
+    return NextResponse.json({ error: "userId required" }, { status: 400 });
 
   const supabase = createClient(supabaseUrl, supabaseServiceRole);
 
@@ -47,7 +51,13 @@ export async function POST(req: Request) {
   }
 
   // Optionally update user's business_name and sender_email
-  await supabase.from("users").update({ business_name: businessName || null, sender_email: senderEmail || null }).eq("id", userId);
+  await supabase
+    .from("users")
+    .update({
+      business_name: businessName || null,
+      sender_email: senderEmail || null,
+    })
+    .eq("id", userId);
 
   return NextResponse.json({ ok: true });
 }
